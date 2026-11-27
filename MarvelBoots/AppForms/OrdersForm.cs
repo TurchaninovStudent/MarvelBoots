@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Forms;
 using MarvelBoots.CustomControls;
 using MarvelBoots.Models;
+using MarvelBoots.Models.Enums;
 using MarvelBoots.Services;
 
 namespace MarvelBoots.AppForms
@@ -54,39 +54,31 @@ namespace MarvelBoots.AppForms
                 var card = new OrderCard(order);
                 card.OnDetails += () =>
                 {
+                    if (IdentityService.Is(Role.Admin))
+                    {
+                        IdentityService.UserCart = order.User;
+                    }
+
                     var orderForm = new OrderForm(order);
-                    orderForm.Changed += () =>
+                    orderForm.FormClosed += (_, e) =>
                     {
                         InvalidateCacheAndLoad();
                     };
                     orderForm.ShowDialog();
                 };
-                card.OnRemove += () =>
-                {
-                    if (MessageBox.Show("Удалить заказ?", "Удаление заказа",
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
-                    {
-                        return;
-                    }
 
-                    try
-                    {
-                        Program.Context.Order.Remove(order);
-                        Program.Context.SaveChanges();
-                        MessageBox.Show("Заказ успешно удалён!", "Успех",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        InvalidateCacheAndLoad();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Не удалось удалить заказ: {ex.Message}", "Ошибка",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-
-                    LoadOrders();
-                };
                 flowLayoutPanel1.Controls.Add(card);
             }
+        }
+
+        private void buttonNewOrderAccent_Click(object sender, EventArgs e)
+        {
+            var orderCreateForm = new OrderCreateUpdateForm();
+            orderCreateForm.FormClosed += (_, ads) =>
+            {
+                InvalidateCacheAndLoad();
+            };
+            orderCreateForm.ShowDialog();
         }
     }
 }

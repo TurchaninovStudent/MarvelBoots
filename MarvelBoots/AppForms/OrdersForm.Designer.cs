@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrdersForm));
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.buttonNewOrderAccent = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer)).BeginInit();
             this.splitContainer.Panel1.SuspendLayout();
             this.splitContainer.Panel2.SuspendLayout();
@@ -51,8 +51,7 @@
             // 
             // splitContainer.Panel1
             // 
-            this.splitContainer.Panel1.Controls.Add(this.buttonCartAccent);
-            this.splitContainer.Panel1.Controls.Add(this.labelFullName);
+            this.splitContainer.Panel1.Controls.Add(this.buttonNewOrderAccent);
             // 
             // splitContainer.Panel2
             // 
@@ -67,6 +66,16 @@
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(744, 337);
             this.flowLayoutPanel1.TabIndex = 1;
+            // 
+            // buttonNewOrderAccent
+            // 
+            this.buttonNewOrderAccent.Location = new System.Drawing.Point(224, 63);
+            this.buttonNewOrderAccent.Name = "buttonNewOrderAccent";
+            this.buttonNewOrderAccent.Size = new System.Drawing.Size(113, 23);
+            this.buttonNewOrderAccent.TabIndex = 8;
+            this.buttonNewOrderAccent.Text = "Новый заказ";
+            this.buttonNewOrderAccent.UseVisualStyleBackColor = true;
+            this.buttonNewOrderAccent.Click += new System.EventHandler(this.buttonNewOrderAccent_Click);
             // 
             // OrdersForm
             // 
@@ -86,5 +95,6 @@
 
         #endregion
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Button buttonNewOrderAccent;
     }
 }

@@ -78,3 +78,4 @@ X:\Инструментальные средства разработки ПО\M
 X:\Инструментальные средства разработки ПО\MarvelBoots\MarvelBoots\obj\Debug\MarvelBoots.CustomControls.OrderProductCard.resources
 X:\Инструментальные средства разработки ПО\MarvelBoots\MarvelBoots\obj\Debug\MarvelBoots.AppForms.OrderForm.resources
 X:\Инструментальные средства разработки ПО\MarvelBoots\MarvelBoots\obj\Debug\MarvelBoots.CustomControls.OrderCard.resources
+X:\Инструментальные средства разработки ПО\MarvelBoots\MarvelBoots\obj\Debug\MarvelBoots.AppForms.OrderCreateUpdateForm.resources

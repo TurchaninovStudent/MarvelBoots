@@ -191,7 +191,7 @@
             this.listBoxAvaibleSizes.FormattingEnabled = true;
             this.listBoxAvaibleSizes.Location = new System.Drawing.Point(197, 263);
             this.listBoxAvaibleSizes.Name = "listBoxAvaibleSizes";
-            this.listBoxAvaibleSizes.Size = new System.Drawing.Size(51, 82);
+            this.listBoxAvaibleSizes.Size = new System.Drawing.Size(210, 82);
             this.listBoxAvaibleSizes.TabIndex = 27;
             this.listBoxAvaibleSizes.SelectedIndexChanged += new System.EventHandler(this.listBoxAvaibleSizes_SelectedIndexChanged);
             // 

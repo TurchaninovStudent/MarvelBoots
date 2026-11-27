@@ -1189,6 +1189,8 @@ namespace MarvelBoots {
             
             private global::System.Data.DataColumn columnDate;
             
+            private global::System.Data.DataColumn columnStatus;
+            
             private global::System.Data.DataColumn columnUserId;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1242,6 +1244,14 @@ namespace MarvelBoots {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn StatusColumn {
+                get {
+                    return this.columnStatus;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn UserIdColumn {
                 get {
                     return this.columnUserId;
@@ -1285,12 +1295,16 @@ namespace MarvelBoots {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public OrderRow AddOrderRow(int IdOrder, System.DateTime Date) {
+            public OrderRow AddOrderRow(System.DateTime Date, string Status, UserRow parentUserRowByFK_OrderProduct_User) {
                 OrderRow rowOrderRow = ((OrderRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        IdOrder,
+                        null,
                         Date,
+                        Status,
                         null};
+                if ((parentUserRowByFK_OrderProduct_User != null)) {
+                    columnValuesArray[3] = parentUserRowByFK_OrderProduct_User[0];
+                }
                 rowOrderRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowOrderRow);
                 return rowOrderRow;
@@ -1322,6 +1336,7 @@ namespace MarvelBoots {
             internal void InitVars() {
                 this.columnIdOrder = base.Columns["IdOrder"];
                 this.columnDate = base.Columns["Date"];
+                this.columnStatus = base.Columns["Status"];
                 this.columnUserId = base.Columns["UserId"];
             }
             
@@ -1332,18 +1347,22 @@ namespace MarvelBoots {
                 base.Columns.Add(this.columnIdOrder);
                 this.columnDate = new global::System.Data.DataColumn("Date", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDate);
+                this.columnStatus = new global::System.Data.DataColumn("Status", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnStatus);
                 this.columnUserId = new global::System.Data.DataColumn("UserId", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUserId);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnIdOrder}, true));
+                this.columnIdOrder.AutoIncrement = true;
+                this.columnIdOrder.AutoIncrementSeed = -1;
+                this.columnIdOrder.AutoIncrementStep = -1;
                 this.columnIdOrder.AllowDBNull = false;
+                this.columnIdOrder.ReadOnly = true;
                 this.columnIdOrder.Unique = true;
                 this.columnDate.AllowDBNull = false;
-                this.columnUserId.AutoIncrement = true;
-                this.columnUserId.AutoIncrementSeed = -1;
-                this.columnUserId.AutoIncrementStep = -1;
+                this.columnStatus.AllowDBNull = false;
+                this.columnStatus.MaxLength = 50;
                 this.columnUserId.AllowDBNull = false;
-                this.columnUserId.ReadOnly = true;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3592,6 +3611,17 @@ namespace MarvelBoots {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string Status {
+                get {
+                    return ((string)(this[this.tableOrder.StatusColumn]));
+                }
+                set {
+                    this[this.tableOrder.StatusColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int UserId {
                 get {
                     return ((int)(this[this.tableOrder.UserIdColumn]));
@@ -5284,34 +5314,41 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
             tableMapping.DataSetTable = "Order";
             tableMapping.ColumnMappings.Add("IdOrder", "IdOrder");
             tableMapping.ColumnMappings.Add("Date", "Date");
+            tableMapping.ColumnMappings.Add("Status", "Status");
             tableMapping.ColumnMappings.Add("UserId", "UserId");
             this._adapter.TableMappings.Add(tableMapping);
             this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.DeleteCommand.Connection = this.Connection;
             this._adapter.DeleteCommand.CommandText = "DELETE FROM [dbo].[Order] WHERE (([IdOrder] = @Original_IdOrder) AND ([Date] = @O" +
-                "riginal_Date) AND ([UserId] = @Original_UserId))";
+                "riginal_Date) AND ([Status] = @Original_Status) AND ([UserId] = @Original_UserId" +
+                "))";
             this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_IdOrder", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IdOrder", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Status", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_UserId", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UserId", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = "INSERT INTO [dbo].[Order] ([IdOrder], [Date]) VALUES (@IdOrder, @Date);\r\nSELECT I" +
-                "dOrder, Date, UserId FROM [Order] WHERE (IdOrder = @IdOrder)";
+            this._adapter.InsertCommand.CommandText = "INSERT INTO [dbo].[Order] ([Date], [Status], [UserId]) VALUES (@Date, @Status, @U" +
+                "serId);\r\nSELECT IdOrder, Date, Status, UserId FROM [Order] WHERE (IdOrder = SCOP" +
+                "E_IDENTITY())";
             this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IdOrder", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IdOrder", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@UserId", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UserId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
             this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = "UPDATE [dbo].[Order] SET [IdOrder] = @IdOrder, [Date] = @Date WHERE (([IdOrder] =" +
-                " @Original_IdOrder) AND ([Date] = @Original_Date) AND ([UserId] = @Original_User" +
-                "Id));\r\nSELECT IdOrder, Date, UserId FROM [Order] WHERE (IdOrder = @IdOrder)";
+            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[Order] SET [Date] = @Date, [Status] = @Status, [UserId] = @UserId WHERE (([IdOrder] = @Original_IdOrder) AND ([Date] = @Original_Date) AND ([Status] = @Original_Status) AND ([UserId] = @Original_UserId));
+SELECT IdOrder, Date, Status, UserId FROM [Order] WHERE (IdOrder = @IdOrder)";
             this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IdOrder", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IdOrder", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Status", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@UserId", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UserId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_IdOrder", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "IdOrder", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Date", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Date", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_Status", global::System.Data.SqlDbType.NVarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "Status", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
             this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_UserId", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UserId", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
+            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IdOrder", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "IdOrder", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5327,7 +5364,7 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT IdOrder, Date, UserId FROM dbo.[Order]";
+            this._commandCollection[0].CommandText = "SELECT IdOrder, Date, Status, UserId FROM dbo.[Order]";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -5388,10 +5425,16 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_IdOrder, System.DateTime Original_Date, int Original_UserId) {
+        public virtual int Delete(int Original_IdOrder, System.DateTime Original_Date, string Original_Status, int Original_UserId) {
             this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_IdOrder));
             this.Adapter.DeleteCommand.Parameters[1].Value = ((System.DateTime)(Original_Date));
-            this.Adapter.DeleteCommand.Parameters[2].Value = ((int)(Original_UserId));
+            if ((Original_Status == null)) {
+                throw new global::System.ArgumentNullException("Original_Status");
+            }
+            else {
+                this.Adapter.DeleteCommand.Parameters[2].Value = ((string)(Original_Status));
+            }
+            this.Adapter.DeleteCommand.Parameters[3].Value = ((int)(Original_UserId));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
             if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -5412,9 +5455,15 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(int IdOrder, System.DateTime Date) {
-            this.Adapter.InsertCommand.Parameters[0].Value = ((int)(IdOrder));
-            this.Adapter.InsertCommand.Parameters[1].Value = ((System.DateTime)(Date));
+        public virtual int Insert(System.DateTime Date, string Status, int UserId) {
+            this.Adapter.InsertCommand.Parameters[0].Value = ((System.DateTime)(Date));
+            if ((Status == null)) {
+                throw new global::System.ArgumentNullException("Status");
+            }
+            else {
+                this.Adapter.InsertCommand.Parameters[1].Value = ((string)(Status));
+            }
+            this.Adapter.InsertCommand.Parameters[2].Value = ((int)(UserId));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
             if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -5435,12 +5484,25 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(int IdOrder, System.DateTime Date, int Original_IdOrder, System.DateTime Original_Date, int Original_UserId) {
-            this.Adapter.UpdateCommand.Parameters[0].Value = ((int)(IdOrder));
-            this.Adapter.UpdateCommand.Parameters[1].Value = ((System.DateTime)(Date));
-            this.Adapter.UpdateCommand.Parameters[2].Value = ((int)(Original_IdOrder));
-            this.Adapter.UpdateCommand.Parameters[3].Value = ((System.DateTime)(Original_Date));
-            this.Adapter.UpdateCommand.Parameters[4].Value = ((int)(Original_UserId));
+        public virtual int Update(System.DateTime Date, string Status, int UserId, int Original_IdOrder, System.DateTime Original_Date, string Original_Status, int Original_UserId, int IdOrder) {
+            this.Adapter.UpdateCommand.Parameters[0].Value = ((System.DateTime)(Date));
+            if ((Status == null)) {
+                throw new global::System.ArgumentNullException("Status");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[1].Value = ((string)(Status));
+            }
+            this.Adapter.UpdateCommand.Parameters[2].Value = ((int)(UserId));
+            this.Adapter.UpdateCommand.Parameters[3].Value = ((int)(Original_IdOrder));
+            this.Adapter.UpdateCommand.Parameters[4].Value = ((System.DateTime)(Original_Date));
+            if ((Original_Status == null)) {
+                throw new global::System.ArgumentNullException("Original_Status");
+            }
+            else {
+                this.Adapter.UpdateCommand.Parameters[5].Value = ((string)(Original_Status));
+            }
+            this.Adapter.UpdateCommand.Parameters[6].Value = ((int)(Original_UserId));
+            this.Adapter.UpdateCommand.Parameters[7].Value = ((int)(IdOrder));
             global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
             if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
                         != global::System.Data.ConnectionState.Open)) {
@@ -5461,8 +5523,8 @@ namespace MarvelBoots.turchaninov_ae_marvelbootsDataSetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(System.DateTime Date, int Original_IdOrder, System.DateTime Original_Date, int Original_UserId) {
-            return this.Update(Original_IdOrder, Date, Original_IdOrder, Original_Date, Original_UserId);
+        public virtual int Update(System.DateTime Date, string Status, int UserId, int Original_IdOrder, System.DateTime Original_Date, string Original_Status, int Original_UserId) {
+            return this.Update(Date, Status, UserId, Original_IdOrder, Original_Date, Original_Status, Original_UserId, Original_IdOrder);
         }
     }
     

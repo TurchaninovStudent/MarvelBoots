@@ -14,11 +14,6 @@ namespace MarvelBoots.CustomControls
     public partial class OrderCard : UserControl
     {
         /// <summary>
-        /// Событие по удалении заказа
-        /// </summary>
-        public Action OnRemove;
-
-        /// <summary>
         /// Событие по просмотре деталей заказа
         /// </summary>
         public Action OnDetails;
@@ -27,7 +22,9 @@ namespace MarvelBoots.CustomControls
         {
             InitializeComponent();
             UserExperienceService.CustomizeControls(Controls);
-            BackColor = ColorTranslator.FromHtml(AppColors.Extra);
+            BackColor = order.Status == OrderConstants.Cart
+                ? ColorTranslator.FromHtml(AppColors.Danger)
+                : ColorTranslator.FromHtml(AppColors.Extra);
             Initialize(order);
         }
 
@@ -36,16 +33,12 @@ namespace MarvelBoots.CustomControls
             labelPrice.Text = $"Цена: {order.OrderProduct.Sum(x => x.Amount * x.PricePerUnit)}";
             labelUser.Text = "Клиент: " + order.User.FullName;
             labelDate.Text = "Дата: " + order.Date.ToLongDateString();
+            labelStatus.Text = "Статус: " + order.Status;
         }
 
         private void ProductCard_Paint(object sender, PaintEventArgs e)
         {
             ControlPaint.DrawBorder(e.Graphics, ClientRectangle, ColorTranslator.FromHtml(AppColors.Accent), ButtonBorderStyle.Solid);
-        }
-
-        private void buttonAddToCartAccent_Click(object sender, EventArgs e)
-        {
-            OnRemove?.Invoke();
         }
 
         private void OrderCard_Click(object sender, EventArgs e)

@@ -14,6 +14,11 @@ namespace MarvelBoots.Services
         public static User User { get; set; } = null;
 
         /// <summary>
+        /// Выбранные пользователь, для кого будет корзина
+        /// </summary>
+        public static User UserCart { get; set; } = null;
+
+        /// <summary>
         /// Авторизован
         /// </summary>
         public static bool IsAuthorized => User != null;

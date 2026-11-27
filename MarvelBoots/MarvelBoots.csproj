@@ -78,6 +78,12 @@
     <Compile Include="AppForms\BaseForm.Designer.cs">
       <DependentUpon>BaseForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AppForms\OrderCreateUpdateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AppForms\OrderCreateUpdateForm.Designer.cs">
+      <DependentUpon>OrderCreateUpdateForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="AppForms\OrderForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -109,6 +115,7 @@
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Constants\AppColors.cs" />
+    <Compile Include="Constants\OrderConstants.cs" />
     <Compile Include="CustomControls\OrderCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -127,6 +134,7 @@
     <Compile Include="CustomControls\ProductCard.Designer.cs">
       <DependentUpon>ProductCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Exceptions\ValidationException.cs" />
     <Compile Include="Models\Category.cs" />
     <Compile Include="Models\Enums\Role.cs" />
     <Compile Include="Models\Manufacturer.cs" />
@@ -149,6 +157,7 @@
     <Compile Include="Services\IdentityService.cs" />
     <Compile Include="Services\CartService.cs" />
     <Compile Include="Services\ProductPriceService.cs" />
+    <Compile Include="Services\StockManager.cs" />
     <Compile Include="Services\UserExperienceService.cs" />
     <Compile Include="turchaninov_ae_marvelbootsDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -157,6 +166,9 @@
     </Compile>
     <EmbeddedResource Include="AppForms\BaseForm.resx">
       <DependentUpon>BaseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AppForms\OrderCreateUpdateForm.resx">
+      <DependentUpon>OrderCreateUpdateForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AppForms\OrderForm.resx">
       <DependentUpon>OrderForm.cs</DependentUpon>
@@ -216,9 +228,13 @@
     <Analyzer Include="..\packages\MSTest.Analyzers.4.0.1\analyzers\dotnet\cs\MSTest.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\MSTest.Analyzers.4.0.1\analyzers\dotnet\cs\MSTest.Analyzers.dll" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
   <ItemGroup>
     <Content Include="logo.ico" />
+    <None Include="Resources\cancel.png" />
+    <None Include="Resources\pencil.png" />
     <None Include="Resources\cart.png" />
     <None Include="Resources\Чудо Обувь.png" />
   </ItemGroup>

@@ -3,6 +3,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using MarvelBoots.Exceptions;
 using MarvelBoots.Models;
 using MarvelBoots.Services;
 
@@ -25,10 +26,12 @@ namespace MarvelBoots.AppForms
             UserExperienceService.CustomizeControls(splitContainer.Panel1.Controls);
             UserExperienceService.CustomizeControls(splitContainer.Panel2.Controls);
 
+            buttonAddCartAccent.Visible = IdentityService.IsAuthorized;
+
             Render(product);
         }
 
-        private void buttonBack_Click(object sender, System.EventArgs e)
+        private void buttonBack_Click(object sender, EventArgs e)
         {
             Close();
         }
@@ -60,27 +63,30 @@ namespace MarvelBoots.AppForms
             {
                 if (size.Stock > 0)
                 {
-                    listBoxAvaibleSizes.Items.Add(size.Size);
+                    listBoxAvaibleSizes.Items.Add(size);
                 }
             }
         }
 
         private void buttonAddCartAccent_Click(object sender, EventArgs e)
         {
-            var newOrder = new OrderProduct()
-            {
-                Size = (decimal)listBoxAvaibleSizes.SelectedItem,
-                Amount = (int)numericUpDownAmount.Value,
-                CategoryId = product.CategoryId,
-                ManufacturerId = product.ManufacturerId,
-                PricePerUnit = product.Price,
-                ProductId = product.IdProduct,
-                Product = product,
-                Category = product.Category,
-                Manufacturer = product.Manufacturer,
-            };
+            var size = ((ProductSize)listBoxAvaibleSizes.SelectedItem).Size;
+            var amount = (int)numericUpDownAmount.Value;
 
-            OrderProductCreated?.Invoke(newOrder);
+            CartService.GetOrCreateCart();
+
+            try
+            {
+                StockManager.ValidateStockAndCartNonNegative(product.IdProduct, size, amount);
+            }
+            catch (ValidationException ex)
+            {
+                MessageBox.Show(ex.Message, "Товар закончился",
+                  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            CartService.AddOrUpdateOrderProduct(product, size, amount);
 
             MessageBox.Show("Заказ успешно добавлен!", "Успех",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -91,8 +97,7 @@ namespace MarvelBoots.AppForms
         private void listBoxAvaibleSizes_SelectedIndexChanged(object sender, EventArgs e)
         {
             buttonAddCartAccent.Enabled = true;
-            var size = (decimal)listBoxAvaibleSizes.SelectedItem;
-            numericUpDownAmount.Maximum = product.ProductSize.First(x => x.Size == (decimal)listBoxAvaibleSizes.SelectedItem).Stock;
+            numericUpDownAmount.Maximum = ((ProductSize)listBoxAvaibleSizes.SelectedItem).Stock;
         }
     }
 }

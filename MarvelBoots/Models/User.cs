@@ -1,10 +1,8 @@
 namespace MarvelBoots.Models
 {
-    using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
 
     [Table("User")]
     public partial class User
@@ -21,6 +19,8 @@ namespace MarvelBoots.Models
         [Required]
         [StringLength(150)]
         public string FullName { get; set; }
+
+        public override string ToString() => FullName;
 
         [Required]
         [StringLength(50)]

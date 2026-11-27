@@ -18,6 +18,10 @@ namespace MarvelBoots.Models
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int IdOrder { get; set; }
 
+        [Required]
+        [StringLength(50)]
+        public string Status { get; set; }
+
         [Column(TypeName = "date")]
         public DateTime Date { get; set; }
 

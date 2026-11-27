@@ -33,9 +33,9 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.labelPrice = new System.Windows.Forms.Label();
             this.labelCategory = new System.Windows.Forms.Label();
-            this.buttonRemoveAccent = new System.Windows.Forms.Button();
             this.labelSize = new System.Windows.Forms.Label();
             this.labelAmount = new System.Windows.Forms.Label();
+            this.buttonRemoveAccent = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -80,18 +80,6 @@
             this.labelCategory.TabIndex = 3;
             this.labelCategory.Text = "Name";
             // 
-            // buttonRemoveAccent
-            // 
-            this.buttonRemoveAccent.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("buttonRemoveAccent.BackgroundImage")));
-            this.buttonRemoveAccent.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.buttonRemoveAccent.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonRemoveAccent.Location = new System.Drawing.Point(657, 13);
-            this.buttonRemoveAccent.Name = "buttonRemoveAccent";
-            this.buttonRemoveAccent.Size = new System.Drawing.Size(50, 50);
-            this.buttonRemoveAccent.TabIndex = 6;
-            this.buttonRemoveAccent.UseVisualStyleBackColor = true;
-            this.buttonRemoveAccent.Click += new System.EventHandler(this.buttonAddToCartAccent_Click);
-            // 
             // labelSize
             // 
             this.labelSize.AutoSize = true;
@@ -111,6 +99,18 @@
             this.labelAmount.Size = new System.Drawing.Size(58, 18);
             this.labelAmount.TabIndex = 8;
             this.labelAmount.Text = "Amount";
+            // 
+            // buttonRemoveAccent
+            // 
+            this.buttonRemoveAccent.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("buttonRemoveAccent.BackgroundImage")));
+            this.buttonRemoveAccent.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.buttonRemoveAccent.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonRemoveAccent.Location = new System.Drawing.Point(657, 13);
+            this.buttonRemoveAccent.Name = "buttonRemoveAccent";
+            this.buttonRemoveAccent.Size = new System.Drawing.Size(50, 50);
+            this.buttonRemoveAccent.TabIndex = 6;
+            this.buttonRemoveAccent.UseVisualStyleBackColor = true;
+            this.buttonRemoveAccent.Click += new System.EventHandler(this.buttonAddToCartAccent_Click);
             // 
             // OrderProductCard
             // 
@@ -139,8 +139,8 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label labelPrice;
         private System.Windows.Forms.Label labelCategory;
-        private System.Windows.Forms.Button buttonRemoveAccent;
         private System.Windows.Forms.Label labelSize;
         private System.Windows.Forms.Label labelAmount;
+        private System.Windows.Forms.Button buttonRemoveAccent;
     }
 }

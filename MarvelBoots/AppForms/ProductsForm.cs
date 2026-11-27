@@ -12,16 +12,9 @@ namespace MarvelBoots.AppForms
     /// </summary>
     public partial class ProductForm : BaseForm
     {
-        private Order forOrder;
         private List<Product> cache;
 
         public Action<OrderProduct> ProductAdded;
-
-        public ProductForm(Order order)
-        {
-            forOrder = order;
-            Initialize();
-        }
 
         public ProductForm()
         {
@@ -42,9 +35,8 @@ namespace MarvelBoots.AppForms
                 || IdentityService.Is(Models.Enums.Role.Admin);
 
             splitContainerFilter.Panel1Collapsed = IdentityService.Is(Models.Enums.Role.Guest);
-
-            buttonCartAccent.Visible = !IdentityService.Is(Models.Enums.Role.Guest);
         }
+
 
         private void InitializeCategoryCombo()
         {
@@ -76,9 +68,10 @@ namespace MarvelBoots.AppForms
         {
             flowLayoutPanel1.Controls.Clear();
 
+            var searchInput = searchTerm.Text.ToLower().Trim();
             var toFilter = cache.AsQueryable();
-            toFilter = cache.Where(x => x.Name.ToLower().Contains(searchTerm.Text.ToLower())
-                || x.Description.ToLower().Contains(searchTerm.Text.ToLower())).AsQueryable();
+            toFilter = cache.Where(x => x.Name.ToLower().Contains(searchInput)
+                || x.Description.ToLower().Contains(searchInput)).AsQueryable();
 
             if (comboBoxCategory.SelectedIndex > 0)
             {
@@ -105,17 +98,7 @@ namespace MarvelBoots.AppForms
                 card.OnDetails += () =>
                 {
                     var detailsForm = new DetailsForm(product);
-                    detailsForm.OrderProductCreated += (orderProduct) =>
-                    {
-                        if (forOrder != null)
-                        {
-                            ProductAdded.Invoke(orderProduct);
-                        }
-                        else
-                        {
-                            CartService.AddOrderProduct(orderProduct);
-                        }
-                    };
+                    detailsForm.FormClosed += (_, e) => InvalidateCartVisiblity();
                     detailsForm.ShowDialog();
                 };
                 flowLayoutPanel1.Controls.Add(card);

@@ -28,23 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrderCard));
             this.labelPrice = new System.Windows.Forms.Label();
             this.labelUser = new System.Windows.Forms.Label();
-            this.buttonRemoveAccent = new System.Windows.Forms.Button();
             this.labelDate = new System.Windows.Forms.Label();
+            this.labelStatus = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // labelPrice
             // 
             this.labelPrice.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.labelPrice.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelPrice.Location = new System.Drawing.Point(544, 88);
+            this.labelPrice.Location = new System.Drawing.Point(13, 80);
             this.labelPrice.Name = "labelPrice";
-            this.labelPrice.Size = new System.Drawing.Size(163, 49);
+            this.labelPrice.Size = new System.Drawing.Size(163, 29);
             this.labelPrice.TabIndex = 2;
             this.labelPrice.Text = "Name";
-            this.labelPrice.TextAlign = System.Drawing.ContentAlignment.TopRight;
             this.labelPrice.Click += new System.EventHandler(this.OrderCard_Click);
             // 
             // labelUser
@@ -58,18 +56,6 @@
             this.labelUser.Text = "Name";
             this.labelUser.Click += new System.EventHandler(this.OrderCard_Click);
             // 
-            // buttonRemoveAccent
-            // 
-            this.buttonRemoveAccent.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("buttonRemoveAccent.BackgroundImage")));
-            this.buttonRemoveAccent.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.buttonRemoveAccent.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonRemoveAccent.Location = new System.Drawing.Point(657, 13);
-            this.buttonRemoveAccent.Name = "buttonRemoveAccent";
-            this.buttonRemoveAccent.Size = new System.Drawing.Size(50, 50);
-            this.buttonRemoveAccent.TabIndex = 6;
-            this.buttonRemoveAccent.UseVisualStyleBackColor = true;
-            this.buttonRemoveAccent.Click += new System.EventHandler(this.buttonAddToCartAccent_Click);
-            // 
             // labelDate
             // 
             this.labelDate.AutoSize = true;
@@ -81,12 +67,22 @@
             this.labelDate.Text = "Date";
             this.labelDate.Click += new System.EventHandler(this.OrderCard_Click);
             // 
+            // labelStatus
+            // 
+            this.labelStatus.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.labelStatus.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelStatus.Location = new System.Drawing.Point(13, 111);
+            this.labelStatus.Name = "labelStatus";
+            this.labelStatus.Size = new System.Drawing.Size(163, 29);
+            this.labelStatus.TabIndex = 9;
+            this.labelStatus.Text = "Name";
+            // 
             // OrderCard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.labelStatus);
             this.Controls.Add(this.labelDate);
-            this.Controls.Add(this.buttonRemoveAccent);
             this.Controls.Add(this.labelUser);
             this.Controls.Add(this.labelPrice);
             this.Name = "OrderCard";
@@ -102,7 +98,7 @@
         #endregion
         private System.Windows.Forms.Label labelPrice;
         private System.Windows.Forms.Label labelUser;
-        private System.Windows.Forms.Button buttonRemoveAccent;
         private System.Windows.Forms.Label labelDate;
+        private System.Windows.Forms.Label labelStatus;
     }
 }
